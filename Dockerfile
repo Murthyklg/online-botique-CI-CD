@@ -1,7 +1,7 @@
 
 
-FROM python:3.10-slim-bookworm
-FROM base as builder
+FROM python:3.10-slim-bookworm as builder
+
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends wget g++ 
