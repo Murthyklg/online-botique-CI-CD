@@ -15,10 +15,9 @@
 FROM python:3.10-slim-bookworm
 FROM base as builder
 
-RUN rm -rf /var/lib/apt/lists/* \
-    && apt-get update \
-    && apt-get install -y --no-install-recommends wget g++ \
-    && rm -rf /var/lib/apt/lists/*
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends wget g++ 
+ 
 
 # Download the grpc health probe
 # renovate: datasource=github-releases depName=grpc-ecosystem/grpc-health-probe
