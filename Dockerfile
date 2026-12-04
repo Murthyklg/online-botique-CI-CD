@@ -17,7 +17,7 @@ FROM python:3.10-slim-bookworm as runner
 # Enable unbuffered logging
 # Enable Profiler
 
-WORKDIR /email_server
+WORKDIR /recommendation_server
 
 # Grab packages from builder
 COPY --from=builder /usr/local/lib/python3.10/ /usr/local/lib/python3.10/
@@ -26,4 +26,4 @@ COPY --from=builder /usr/local/lib/python3.10/ /usr/local/lib/python3.10/
 COPY . .
 
 EXPOSE 8080
-ENTRYPOINT [ "python", "email_server.py" ]
+ENTRYPOINT [ "python", "recommendation_server.py" ]
